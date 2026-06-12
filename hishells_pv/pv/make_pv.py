@@ -2,14 +2,8 @@
 from __future__ import annotations
 import argparse, json
 from pathlib import Path
-import sys
 import numpy as np
 import matplotlib.pyplot as plt
-
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
 
 from hishells_pv.catalog.bagetakos import catalog_to_pixel_shells, load_bagetakos_table7
 from hishells_pv.utils.io import load_yaml, dumps_json

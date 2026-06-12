@@ -3,20 +3,12 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
-import sys
 from pathlib import Path
 
 import numpy as np
 import yaml
 
-THIS = Path(__file__).resolve()
-ROOT = THIS.parents[1]
-os.chdir(ROOT)
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from hishells_pv.eval.diagnostic_utils import component_features, load_json, predict_full_pv, read_manifest, source_paths, write_csv
+from hishells_pv.infer.diagnostic_utils import component_features, load_json, predict_full_pv, read_manifest, source_paths, write_csv
 
 
 def threshold_tag(t: float) -> str:

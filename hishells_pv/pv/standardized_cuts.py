@@ -473,7 +473,7 @@ def write_standardized_cut(
 ) -> dict[str, Any]:
     """
     Sample and write one standardized PV cut plus its JSON metadata.
-    Diagnostic scripts use this when they need a single cut rather than the
+    Diagnostic callers use this when they need a single cut rather than the
     full train, validation, test, and stress dataset.
     """
     cube, hdr, wcs, _ = open_cube(cfg["cube_path"])

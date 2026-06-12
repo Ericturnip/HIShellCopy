@@ -10,22 +10,13 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import os
 import re
-import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import yaml
-
-THIS = Path(__file__).resolve()
-ROOT = THIS.parents[1]
-os.chdir(ROOT)
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
 
 def _load_json(path: Path) -> dict[str, Any]:
     """Load optional metadata sidecars without stopping evaluation on one bad file."""

@@ -33,6 +33,15 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest", "pytest-xdist"]
 
+[project.scripts]
+hishells-pv = "hishells_pv.cli:main"
+generate = "hishells_pv.cli:generate"
+train = "hishells_pv.cli:train"
+infer = "hishells_pv.cli:infer"
+calibrate = "hishells_pv.cli:calibrate"
+postprocess = "hishells_pv.cli:postprocess"
+aggregate-all = "hishells_pv.cli:aggregate_all"
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hishells_pv*"]

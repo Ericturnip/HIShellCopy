@@ -9,19 +9,11 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
-import sys
 from pathlib import Path
 
 import numpy as np
 import tensorflow as tf
 from tensorflow import keras
-
-THIS = Path(__file__).resolve()
-ROOT = THIS.parents[1]
-os.chdir(ROOT)
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
 
 from hishells_pv.data.tensorflow_dataset import build_dataset, estimate_steps
 from hishells_pv.train.callbacks import evaluate_model_by_category

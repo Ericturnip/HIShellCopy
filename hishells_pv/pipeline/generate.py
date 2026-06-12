@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Create the clean physical baseline dataset for the final project.
-The script writes standardized PV arrays, beam-audited label masks, split
-manifests, and the training config consumed by the U-Net scripts.
+The command writes standardized PV arrays, beam-audited label masks, split
+manifests, and the training config consumed by the U-Net trainers.
 """
 
 from __future__ import annotations
@@ -11,21 +11,13 @@ import argparse
 import csv
 import json
 import math
-import os
 import shutil
-import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import yaml
-
-THIS = Path(__file__).resolve()
-ROOT = THIS.parents[1]
-os.chdir(ROOT)
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
 
 from hishells_pv.pv.label_pv import build_labels_for_grid_pv
 from hishells_pv.catalog.bagetakos import catalog_to_pixel_shells, load_bagetakos_table7
