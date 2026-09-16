@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hishell.example/schemas/reconstruction-output-v1.json",
+  "title": "HIShell reconstructed shell output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "study_id", "galaxy_id", "backend", "shells", "unassigned_detection_ids", "diagnostics"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "study_id": {"$ref": "#/$defs/opaqueId"},
+    "galaxy_id": {"$ref": "#/$defs/opaqueId"},
+    "backend": {"$ref": "#/$defs/opaqueId"},
+    "shells": {"type": "array", "items": {"$ref": "#/$defs/shell"}},
+    "unassigned_detection_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/opaqueId"}
+    },
+    "diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reasoning_summary"],
+      "properties": {"reasoning_summary": {"type": "string", "minLength": 1, "maxLength": 1000}}
+    }
+  },
+  "$defs": {
+    "opaqueId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "shell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "member_detection_ids", "center", "geometry", "kinematics", "support", "confidence", "evidence", "quality_flags"],
+      "properties": {
+        "candidate_id": {"$ref": "#/$defs/opaqueId"},
+        "member_detection_ids": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/opaqueId"}
+        },
+        "center": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x_kpc", "y_kpc", "velocity_kms"],
+          "properties": {
+            "x_kpc": {"type": "number"},
+            "y_kpc": {"type": "number"},
+            "velocity_kms": {"type": "number"}
+          }
+        },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["semi_major_kpc", "semi_minor_kpc", "position_angle_deg"],
+          "properties": {
+            "semi_major_kpc": {"type": "number", "exclusiveMinimum": 0},
+            "semi_minor_kpc": {"type": "number", "exclusiveMinimum": 0},
+            "position_angle_deg": {"type": "number", "minimum": 0, "exclusiveMaximum": 180}
+          }
+        },
+        "kinematics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["velocity_half_width_kms"],
+          "properties": {"velocity_half_width_kms": {"type": "number", "exclusiveMinimum": 0}}
+        },
+        "support": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["member_count", "distinct_cut_count"],
+          "properties": {
+            "member_count": {"type": "integer", "minimum": 2},
+            "distinct_cut_count": {"type": "integer", "minimum": 2}
+          }
+        },
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {"type": "string", "minLength": 1, "maxLength": 240}
+        },
+        "quality_flags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"enum": ["weak_support", "geometry_uncertain", "kinematics_uncertain", "possible_fragment", "possible_merge"]}
+        }
+      }
+    }
+  }
+}

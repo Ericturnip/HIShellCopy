@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "study_id": "synthetic-study",
+  "galaxy_id": "g-001",
+  "backend": "codex-reasoning",
+  "shells": [
+    {
+      "candidate_id": "candidate-001",
+      "member_detection_ids": ["d-1", "d-2", "d-3"],
+      "center": {
+        "x_kpc": 0.01,
+        "y_kpc": 0.01,
+        "velocity_kms": 100.33
+      },
+      "geometry": {
+        "semi_major_kpc": 0.5,
+        "semi_minor_kpc": 0.43,
+        "position_angle_deg": 140.0
+      },
+      "kinematics": {
+        "velocity_half_width_kms": 11.33
+      },
+      "support": {
+        "member_count": 3,
+        "distinct_cut_count": 3
+      },
+      "confidence": 0.86,
+      "evidence": [
+        "all three pair scores exceed 0.87",
+        "centroid separation is below 0.16 kpc and velocity separation below 3 km/s"
+      ],
+      "quality_flags": []
+    }
+  ],
+  "unassigned_detection_ids": ["d-4"],
+  "diagnostics": {
+    "reasoning_summary": "One mutually compatible three-cut group; the remaining detection is distant in sky position and velocity."
+  }
+}

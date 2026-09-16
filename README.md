@@ -15,6 +15,7 @@ hishells_pv/
   train/        PyTorch training and TensorFlow cross-check training
   infer/        inference, calibration, components, post-processing, aggregation
   pipeline/     dataset generation behind the generate command
+  experimental/ isolated reconstruction/LLM contracts and untrained 3D baseline
 training_data/  checked-in galaxy configs and manifest
 artifacts/      retained TensorFlow/Keras checkpoint and metadata
 notebooks/      shell-type selection-effects notebook
@@ -22,6 +23,13 @@ tests/          data-free pytest checks
 ```
 
 The raw THINGS FITS cubes are not included. Put them under `data/raw/` or symlink them there so the paths in `training_data/configs/` resolve.
+
+## Experimental reconstruction research
+
+The next-stage deterministic reconstruction, numerical LLM contract, and compact
+untrained 3D U-Net live separately under `hishells_pv/experimental/`. They do not
+change the commands below. Start with the [collaborator guide](hishells_pv/experimental/COLLABORATOR_GUIDE.md)
+for reproducible experiments, measured limitations, and the remaining work.
 
 ## Install
 

@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "study_id": "synthetic-study",
+  "galaxy": {
+    "galaxy_id": "g-001",
+    "coordinate_frame": "galaxy_cartesian_kpc",
+    "distance_mpc": 3.4
+  },
+  "selection": {
+    "detector_model_id": "pv-unet-checkpoint-a",
+    "probability_threshold": 0.5,
+    "blind_cuts_only": true
+  },
+  "detections": [
+    {
+      "detection_id": "d-1",
+      "cut_id": "c-1",
+      "cut": {"center_kpc": [0.0, 0.0], "angle_deg": 0.0},
+      "component": {
+        "centroid_kpc": [0.0, 0.0],
+        "velocity_center_kms": 100.0,
+        "bbox_pv": {"position_min_kpc": -0.45, "position_max_kpc": 0.45, "velocity_min_kms": 90.0, "velocity_max_kms": 110.0},
+        "spatial_extent_kpc": 0.9,
+        "velocity_extent_kms": 20.0,
+        "ellipse": {"semi_major_kpc": 0.45, "semi_minor_kpc": 0.35, "position_angle_deg": 0.0}
+      },
+      "probability": {"mean": 0.8, "peak": 0.95, "integrated": 10.0},
+      "quality_flags": []
+    },
+    {
+      "detection_id": "d-2",
+      "cut_id": "c-2",
+      "cut": {"center_kpc": [0.0, 0.0], "angle_deg": 60.0},
+      "component": {
+        "centroid_kpc": [0.08, -0.03],
+        "velocity_center_kms": 102.0,
+        "bbox_pv": {"position_min_kpc": -0.37, "position_max_kpc": 0.53, "velocity_min_kms": 92.0, "velocity_max_kms": 112.0},
+        "spatial_extent_kpc": 0.9,
+        "velocity_extent_kms": 20.0,
+        "ellipse": {"semi_major_kpc": 0.45, "semi_minor_kpc": 0.35, "position_angle_deg": 60.0}
+      },
+      "probability": {"mean": 0.8, "peak": 0.95, "integrated": 10.0},
+      "quality_flags": []
+    },
+    {
+      "detection_id": "d-3",
+      "cut_id": "c-3",
+      "cut": {"center_kpc": [0.0, 0.0], "angle_deg": 120.0},
+      "component": {
+        "centroid_kpc": [-0.05, 0.06],
+        "velocity_center_kms": 99.0,
+        "bbox_pv": {"position_min_kpc": -0.5, "position_max_kpc": 0.4, "velocity_min_kms": 89.0, "velocity_max_kms": 109.0},
+        "spatial_extent_kpc": 0.9,
+        "velocity_extent_kms": 20.0,
+        "ellipse": {"semi_major_kpc": 0.45, "semi_minor_kpc": 0.35, "position_angle_deg": 120.0}
+      },
+      "probability": {"mean": 0.8, "peak": 0.95, "integrated": 10.0},
+      "quality_flags": []
+    },
+    {
+      "detection_id": "d-4",
+      "cut_id": "c-4",
+      "cut": {"center_kpc": [2.5, 2.0], "angle_deg": 45.0},
+      "component": {
+        "centroid_kpc": [2.5, 2.0],
+        "velocity_center_kms": 180.0,
+        "bbox_pv": {"position_min_kpc": -0.45, "position_max_kpc": 0.45, "velocity_min_kms": 170.0, "velocity_max_kms": 190.0},
+        "spatial_extent_kpc": 0.9,
+        "velocity_extent_kms": 20.0,
+        "ellipse": {"semi_major_kpc": 0.45, "semi_minor_kpc": 0.35, "position_angle_deg": 45.0}
+      },
+      "probability": {"mean": 0.8, "peak": 0.95, "integrated": 10.0},
+      "quality_flags": ["edge_touching"]
+    }
+  ],
+  "relationships": [
+    {"source_detection_id": "d-1", "target_detection_id": "d-2", "spatial_separation_kpc": 0.08544, "velocity_separation_kms": 2.0, "velocity_interval_iou": 0.818182, "orientation_difference_deg": 60.0, "spatial_extent_ratio": 1.0, "geometrically_compatible": true, "compatibility_score": 0.913191},
+    {"source_detection_id": "d-1", "target_detection_id": "d-3", "spatial_separation_kpc": 0.078102, "velocity_separation_kms": 1.0, "velocity_interval_iou": 0.904762, "orientation_difference_deg": 60.0, "spatial_extent_ratio": 1.0, "geometrically_compatible": true, "compatibility_score": 0.933031},
+    {"source_detection_id": "d-1", "target_detection_id": "d-4", "spatial_separation_kpc": 3.201562, "velocity_separation_kms": 80.0, "velocity_interval_iou": 0.0, "orientation_difference_deg": 45.0, "spatial_extent_ratio": 1.0, "geometrically_compatible": false, "compatibility_score": 0.0},
+    {"source_detection_id": "d-2", "target_detection_id": "d-3", "spatial_separation_kpc": 0.158114, "velocity_separation_kms": 3.0, "velocity_interval_iou": 0.73913, "orientation_difference_deg": 60.0, "spatial_extent_ratio": 1.0, "geometrically_compatible": true, "compatibility_score": 0.876627},
+    {"source_detection_id": "d-2", "target_detection_id": "d-4", "spatial_separation_kpc": 3.15837, "velocity_separation_kms": 78.0, "velocity_interval_iou": 0.0, "orientation_difference_deg": 15.0, "spatial_extent_ratio": 1.0, "geometrically_compatible": false, "compatibility_score": 0.0},
+    {"source_detection_id": "d-3", "target_detection_id": "d-4", "spatial_separation_kpc": 3.202827, "velocity_separation_kms": 81.0, "velocity_interval_iou": 0.0, "orientation_difference_deg": 75.0, "spatial_extent_ratio": 1.0, "geometrically_compatible": false, "compatibility_score": 0.0}
+  ]
+}

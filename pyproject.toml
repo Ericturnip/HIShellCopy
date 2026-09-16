@@ -46,6 +46,11 @@ aggregate-all = "hishells_pv.cli:aggregate_all"
 where = ["."]
 include = ["hishells_pv*"]
 
+[tool.setuptools.package-data]
+"hishells_pv.experimental" = ["*.md"]
+"hishells_pv.experimental.reconstruction" = ["*.md", "prompts/*.txt", "schemas/*.json", "examples/*.json", "benchmarks/*.json"]
+"hishells_pv.experimental.cube3d" = ["*.md"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra -q"

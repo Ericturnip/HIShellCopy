@@ -1,0 +1,359 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "galaxy_id",
+    "coordinate_frame",
+    "resolution",
+    "evidence_policy",
+    "cuts",
+    "detections"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "study_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$"
+    },
+    "galaxy_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$"
+    },
+    "coordinate_frame": {
+      "const": "local_tangent_plane_kpc_heliocentric_velocity_kms"
+    },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "beam_fwhm_kpc",
+        "spatial_bin_kpc",
+        "velocity_bin_kms",
+        "native_velocity_channel_spacing_kms"
+      ],
+      "properties": {
+        "beam_fwhm_kpc": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "spatial_bin_kpc": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "velocity_bin_kms": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "native_velocity_channel_spacing_kms": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "evidence_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "region_semantics",
+        "probability_threshold",
+        "blind_cuts_only",
+        "scope"
+      ],
+      "properties": {
+        "region_semantics": {
+          "const": "thresholded_cnn_filled_region"
+        },
+        "probability_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "blind_cuts_only": {
+          "const": true
+        },
+        "scope": {
+          "enum": [
+            "all_selected_cuts",
+            "selected_detection_subset"
+          ]
+        }
+      }
+    },
+    "cuts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cut_id",
+          "center_xy_kpc",
+          "direction_xy",
+          "slit_width_kpc",
+          "position_window_kpc",
+          "velocity_window_kms"
+        ],
+        "properties": {
+          "cut_id": {
+            "type": "string",
+            "pattern": "^c-[0-9]{5}$"
+          },
+          "center_xy_kpc": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "direction_xy": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "slit_width_kpc": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "position_window_kpc": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "velocity_window_kms": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "detections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "detection_id",
+          "cut_id",
+          "centroid",
+          "extent",
+          "probability",
+          "area_pixels",
+          "quality_flags",
+          "profile_sampling",
+          "pv_profile"
+        ],
+        "properties": {
+          "detection_id": {
+            "type": "string",
+            "pattern": "^d-[0-9]{6}$"
+          },
+          "cut_id": {
+            "type": "string",
+            "pattern": "^c-[0-9]{5}$"
+          },
+          "centroid": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "xy_kpc",
+              "velocity_kms"
+            ],
+            "properties": {
+              "xy_kpc": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "velocity_kms": {
+                "type": "number"
+              }
+            }
+          },
+          "extent": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "spatial_kpc",
+              "velocity_kms"
+            ],
+            "properties": {
+              "spatial_kpc": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "velocity_kms": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "probability": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mean",
+              "peak",
+              "sum"
+            ],
+            "properties": {
+              "mean": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "peak": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "sum": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "area_pixels": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quality_flags": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "edge_touching",
+                "validity_censored"
+              ]
+            },
+            "minItems": 0
+          },
+          "profile_sampling": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "total_component_columns",
+              "sampled_columns",
+              "method"
+            ],
+            "properties": {
+              "total_component_columns": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "sampled_columns": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "method": {
+                "const": "uniform_column_subsample"
+              }
+            }
+          },
+          "pv_profile": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "column_index",
+                "s_kpc",
+                "xy_kpc",
+                "valid_velocity_intervals_kms",
+                "velocity_runs"
+              ],
+              "properties": {
+                "column_index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "s_kpc": {
+                  "type": "number"
+                },
+                "xy_kpc": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "valid_velocity_intervals_kms": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "minItems": 1
+                },
+                "velocity_runs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "lo_kms",
+                      "hi_kms",
+                      "mean_probability",
+                      "peak_probability",
+                      "boundary_censored"
+                    ],
+                    "properties": {
+                      "lo_kms": {
+                        "type": "number"
+                      },
+                      "hi_kms": {
+                        "type": "number"
+                      },
+                      "mean_probability": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "peak_probability": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "boundary_censored": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "minItems": 1
+                }
+              }
+            },
+            "minItems": 1
+          }
+        }
+      },
+      "minItems": 0
+    }
+  }
+}

@@ -2,6 +2,11 @@
 __pycache__/
 *.py[cod]
 
+# Python distribution build products, not experiment source.
+/build/
+/dist/
+/*.egg-info/
+
 # Local raw data and generated products. The paper-facing repository keeps
 # configs, source code, and the published checkpoint, not full THINGS cubes or
 # regenerated training/evaluation outputs.
